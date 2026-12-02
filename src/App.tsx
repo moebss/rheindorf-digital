@@ -2,13 +2,8 @@ import React, { useState, useEffect } from 'react';
 import MinimalNavbar from './components/MinimalNavbar';
 import MinimalHero from './components/MinimalHero';
 import DualOffering from './components/DualOffering';
-import BeforeAfterComparison from './components/BeforeAfterComparison';
-import WebsiteAuditChecker from './components/WebsiteAuditChecker';
-import PhilosophyManifesto from './components/PhilosophyManifesto';
 import NeoCaseStudy from './components/NeoCaseStudy';
 import RoiCalculator from './components/RoiCalculator';
-import InteractiveProcessVisualizer from './components/InteractiveProcessVisualizer';
-import ProcessRoadmap from './components/ProcessRoadmap';
 import FAQ from './components/FAQ';
 import MinimalInquiry from './components/MinimalInquiry';
 import MinimalFooter from './components/MinimalFooter';
@@ -18,7 +13,6 @@ export default function App() {
   const [legalModal, setLegalModal] = useState<'impressum' | 'datenschutz' | null>(null);
   const [inquiryPrefill, setInquiryPrefill] = useState<{ scope?: string; message?: string }>({});
 
-  // URL Hash support for direct legal links (#impressum, #datenschutz)
   useEffect(() => {
     const handleHash = () => {
       const hash = window.location.hash.toLowerCase();
@@ -52,47 +46,29 @@ export default function App() {
   };
 
   return (
-    <div className="min-h-screen bg-[#fbf9f5] text-stone-900 flex flex-col font-sans selection:bg-emerald-600 selection:text-white overflow-x-hidden">
-      
+    <div className="min-h-screen bg-[#09090b] text-zinc-100 flex flex-col font-sans selection:bg-emerald-400 selection:text-zinc-950 overflow-x-hidden relative">
+      {/* Subtle Studio Film Grain Overlay */}
+      <div aria-hidden="true" className="fixed inset-0 bg-noise pointer-events-none z-50 opacity-60" />
+
+      {/* Skip to content link */}
+      <a
+        href="#main-content"
+        className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-50 focus:px-4 focus:py-2 focus:rounded-lg focus:bg-emerald-400 focus:text-zinc-950 focus:font-semibold focus:text-sm"
+      >
+        Zum Inhalt springen
+      </a>
+
       {/* Navigation */}
       <MinimalNavbar onOpenContact={() => scrollToContact()} />
 
-      {/* Main Content */}
-      <main className="flex-grow">
-        
-        {/* 1. Hero Section */}
+      {/* Main Content: Focused 6-Section Studio Flow */}
+      <main id="main-content" className="flex-grow">
         <MinimalHero onOpenContact={() => scrollToContact()} />
-
-        {/* 2. Dual Offering (Webdesign vs. Automation) */}
         <DualOffering onOpenContact={() => scrollToContact()} />
-
-        {/* 3. Before vs. After Reality Check (WordPress vs. Handcrafted Code) */}
-        <BeforeAfterComparison />
-
-        {/* 4. Real Verified Case Study & Branch Demos */}
         <NeoCaseStudy onOpenContact={() => scrollToContact()} />
-
-        {/* 5. Website Audit & Speed Check (Lead Magnet) */}
-        <WebsiteAuditChecker />
-
-        {/* 6. Interactive Process & Pipeline Visualizer (Automation Proof) */}
-        <InteractiveProcessVisualizer onOpenContact={() => scrollToContact('automation', 'Ich möchte meine internen Workflows und Schnittstellen automatisieren.')} />
-
-        {/* 7. ROI, Price Configurator & Impact Calculator */}
         <RoiCalculator onOpenContact={scrollToContact} />
-
-        {/* 8. Philosophy & Core Principles (Craftsman Stance) */}
-        <PhilosophyManifesto />
-
-        {/* 9. Collaboration Roadmap (4-Week Schedule) */}
-        <ProcessRoadmap />
-
-        {/* 10. FAQ Section */}
         <FAQ />
-
-        {/* 11. Inquiry / Direct Contact */}
         <MinimalInquiry prefill={inquiryPrefill} />
-
       </main>
 
       {/* Footer */}
@@ -103,7 +79,6 @@ export default function App() {
 
       {/* Legal Modals */}
       <LegalModals type={legalModal} onClose={handleCloseModal} />
-
     </div>
   );
 }

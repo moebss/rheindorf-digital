@@ -92,47 +92,47 @@ export default function RoiCalculator({ onOpenContact }: RoiCalculatorProps) {
   const lostRevenueYearly = Math.round(lostLeadsMonthly * avgCustomerValue * 12);
 
   return (
-    <section id="rechner" className="py-20 sm:py-32 border-b border-[#e7e3d8] bg-[#fbf9f5] relative overflow-hidden">
+    <section id="rechner" className="py-20 sm:py-32 border-b border-white/[0.08] bg-[#09090b] relative overflow-hidden">
       
       {/* Warm Ambient Glow */}
       <div 
         aria-hidden="true" 
-        className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[400px] bg-emerald-500/[0.06] rounded-full blur-[140px] pointer-events-none -z-10" 
+        className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[400px] bg-emerald-400/15/[0.06] rounded-full blur-[140px] pointer-events-none -z-10" 
       />
 
       <div className="max-w-6xl mx-auto px-4 sm:px-6 relative z-10">
         
         {/* Section Header */}
         <div className="text-center max-w-3xl mx-auto mb-10 sm:mb-14">
-          <div className="inline-flex items-center gap-2 text-emerald-800 text-[11px] font-mono tracking-[0.16em] uppercase mb-4 font-medium">
+          <div className="inline-flex items-center gap-2 text-emerald-300 text-[11px] font-mono tracking-[0.16em] uppercase mb-4 font-medium">
             <Sparkles className="w-3.5 h-3.5" />
             <span>Transparenz &bull; Kalkulator</span>
           </div>
 
-          <h2 className="text-3xl sm:text-5xl font-display font-bold tracking-tight text-stone-900 leading-tight">
+          <h2 className="text-3xl sm:text-5xl font-display font-bold tracking-tight text-zinc-50 leading-tight">
             Transparente Kosten &amp; <br className="hidden sm:inline" />
-            <span className="text-emerald-800">
+            <span className="text-emerald-300">
               echtes Einsparpotenzial.
             </span>
           </h2>
 
-          <p className="mt-4 text-sm sm:text-base text-stone-600 font-sans leading-relaxed max-w-2xl mx-auto">
+          <p className="mt-4 text-sm sm:text-base text-zinc-400 font-sans leading-relaxed max-w-2xl mx-auto">
             Keine versteckten Agentur-Knebelverträge oder unklare Stundensätze. Wähle dein Vorhaben oder berechne deinen wirtschaftlichen ROI in Echtzeit.
           </p>
         </div>
 
         {/* 3-Tab Switcher */}
         <div className="flex justify-center mb-8 sm:mb-10">
-          <div className="p-1.5 rounded-2xl bg-[#ede8dc] border border-[#e7e3d8] flex flex-wrap justify-center gap-1.5 shadow-2xs">
+          <div className="p-1.5 rounded-2xl bg-zinc-900/90 border border-white/[0.08] border border-white/[0.08] flex flex-wrap justify-center gap-1.5 shadow-2xs">
             <button
               onClick={() => setActiveTab('pricing')}
               className={`flex items-center gap-2 px-4 sm:px-5 py-2.5 rounded-xl font-mono text-xs uppercase tracking-wider transition-all cursor-pointer font-semibold ${
                 activeTab === 'pricing'
-                  ? 'bg-white text-stone-900 shadow-sm'
-                  : 'text-stone-600 hover:text-stone-900'
+                  ? 'bg-zinc-900/85 text-zinc-50 shadow-sm'
+                  : 'text-zinc-400 hover:text-zinc-50'
               }`}
             >
-              <SlidersHorizontal className="w-4 h-4 text-emerald-700" />
+              <SlidersHorizontal className="w-4 h-4 text-emerald-400" />
               <span>1. Projekt-Preisfinder</span>
             </button>
 
@@ -140,11 +140,11 @@ export default function RoiCalculator({ onOpenContact }: RoiCalculatorProps) {
               onClick={() => setActiveTab('automation')}
               className={`flex items-center gap-2 px-4 sm:px-5 py-2.5 rounded-xl font-mono text-xs uppercase tracking-wider transition-all cursor-pointer font-semibold ${
                 activeTab === 'automation'
-                  ? 'bg-white text-stone-900 shadow-sm'
-                  : 'text-stone-600 hover:text-stone-900'
+                  ? 'bg-zinc-900/85 text-zinc-50 shadow-sm'
+                  : 'text-zinc-400 hover:text-zinc-50'
               }`}
             >
-              <GitBranch className="w-4 h-4 text-emerald-700" />
+              <GitBranch className="w-4 h-4 text-emerald-400" />
               <span>2. Prozess-ROI (Zeitersparnis)</span>
             </button>
 
@@ -152,18 +152,18 @@ export default function RoiCalculator({ onOpenContact }: RoiCalculatorProps) {
               onClick={() => setActiveTab('web')}
               className={`flex items-center gap-2 px-4 sm:px-5 py-2.5 rounded-xl font-mono text-xs uppercase tracking-wider transition-all cursor-pointer font-semibold ${
                 activeTab === 'web'
-                  ? 'bg-white text-stone-900 shadow-sm'
-                  : 'text-stone-600 hover:text-stone-900'
+                  ? 'bg-zinc-900/85 text-zinc-50 shadow-sm'
+                  : 'text-zinc-400 hover:text-zinc-50'
               }`}
             >
-              <Gauge className="w-4 h-4 text-emerald-700" />
+              <Gauge className="w-4 h-4 text-emerald-400" />
               <span>3. Website-Speed &amp; Conversion</span>
             </button>
           </div>
         </div>
 
         {/* Active Tab Content Card */}
-        <div className="rounded-3xl border border-[#e7e3d8] bg-white p-6 sm:p-10 lg:p-12 shadow-[0_10px_35px_rgba(0,0,0,0.04)]">
+        <div className="rounded-3xl border border-white/[0.08] bg-zinc-900/85 p-6 sm:p-10 lg:p-12 shadow-[0_10px_35px_rgba(0,0,0,0.04)]">
           
           {/* TAB 1: PROJEKT-PREISFINDER */}
           {activeTab === 'pricing' && (
@@ -174,7 +174,7 @@ export default function RoiCalculator({ onOpenContact }: RoiCalculatorProps) {
                 
                 {/* 1. Projektart */}
                 <div>
-                  <label className="text-xs font-mono uppercase tracking-wider text-stone-600 block mb-3 font-semibold">
+                  <label className="text-xs font-mono uppercase tracking-wider text-zinc-400 block mb-3 font-semibold">
                     1. Projekt-Basis auswählen
                   </label>
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
@@ -188,15 +188,15 @@ export default function RoiCalculator({ onOpenContact }: RoiCalculatorProps) {
                           onClick={() => setProjectType(key)}
                           className={`p-3.5 rounded-xl border text-left transition-all cursor-pointer ${
                             isSelected
-                              ? 'border-emerald-500 bg-emerald-50/70 text-stone-900 shadow-xs'
-                              : 'border-[#e7e3d8] bg-[#fbf9f5] text-stone-700 hover:border-stone-300'
+                              ? 'border-emerald-500 bg-emerald-400/10 text-zinc-50 shadow-xs'
+                              : 'border-white/[0.08] bg-[#09090b] text-zinc-300 hover:border-white/[0.14]'
                           }`}
                         >
                           <div className="flex justify-between items-center">
-                            <span className="font-sans font-semibold text-xs text-stone-900">{item.name}</span>
-                            <span className="font-mono text-xs text-emerald-800 font-bold">ab {item.base} €</span>
+                            <span className="font-sans font-semibold text-xs text-zinc-50">{item.name}</span>
+                            <span className="font-mono text-xs text-emerald-300 font-bold">ab {item.base} €</span>
                           </div>
-                          <div className="text-[11px] text-stone-500 mt-1">{item.desc}</div>
+                          <div className="text-[11px] text-zinc-400 mt-1">{item.desc}</div>
                         </button>
                       );
                     })}
@@ -206,7 +206,7 @@ export default function RoiCalculator({ onOpenContact }: RoiCalculatorProps) {
                 {/* 2. Seitenumfang (nur wenn nicht Onepage) */}
                 {projectType !== 'onepage' && (
                   <div>
-                    <label className="text-xs font-mono uppercase tracking-wider text-stone-600 block mb-3 font-semibold">
+                    <label className="text-xs font-mono uppercase tracking-wider text-zinc-400 block mb-3 font-semibold">
                       2. Geplanter Seitenumfang
                     </label>
                     <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
@@ -220,12 +220,12 @@ export default function RoiCalculator({ onOpenContact }: RoiCalculatorProps) {
                             onClick={() => setPageCount(key)}
                             className={`p-3 rounded-xl border text-center transition-all cursor-pointer ${
                               isSelected
-                                ? 'border-emerald-500 bg-emerald-50 text-stone-900 font-semibold'
-                                : 'border-[#e7e3d8] bg-[#fbf9f5] text-stone-700 hover:border-stone-300'
+                                ? 'border-emerald-500 bg-emerald-400/10 text-zinc-50 font-semibold'
+                                : 'border-white/[0.08] bg-[#09090b] text-zinc-300 hover:border-white/[0.14]'
                             }`}
                           >
                             <div className="font-sans font-semibold text-xs">{opt.label}</div>
-                            <div className="font-mono text-[11px] text-emerald-800 mt-0.5 font-bold">
+                            <div className="font-mono text-[11px] text-emerald-300 mt-0.5 font-bold">
                               {opt.price === 0 ? 'Inklusive' : `+${opt.price} €`}
                             </div>
                           </button>
@@ -237,7 +237,7 @@ export default function RoiCalculator({ onOpenContact }: RoiCalculatorProps) {
 
                 {/* 3. Smarte Zusatz-Module */}
                 <div>
-                  <label className="text-xs font-mono uppercase tracking-wider text-stone-600 block mb-3 font-semibold">
+                  <label className="text-xs font-mono uppercase tracking-wider text-zinc-400 block mb-3 font-semibold">
                     3. Smarte Module &amp; Features (Mehrfachauswahl)
                   </label>
                   <div className="space-y-2">
@@ -249,22 +249,22 @@ export default function RoiCalculator({ onOpenContact }: RoiCalculatorProps) {
                           onClick={() => toggleFeature(feat.id)}
                           className={`p-3 rounded-xl border flex items-center justify-between cursor-pointer transition-all ${
                             isSelected
-                              ? 'border-emerald-400 bg-emerald-50/70 text-stone-900 shadow-xs'
-                              : 'border-[#e7e3d8] bg-[#fbf9f5] text-stone-700 hover:border-stone-300'
+                              ? 'border-emerald-400 bg-emerald-400/10 text-zinc-50 shadow-xs'
+                              : 'border-white/[0.08] bg-[#09090b] text-zinc-300 hover:border-white/[0.14]'
                           }`}
                         >
                           <div className="flex items-center gap-3">
                             <div className={`w-4 h-4 rounded flex items-center justify-center border text-white ${
-                              isSelected ? 'bg-emerald-600 border-emerald-600' : 'border-stone-300 bg-white'
+                              isSelected ? 'bg-emerald-400 text-zinc-950 border-emerald-600' : 'border-white/[0.14] bg-zinc-900/85'
                             }`}>
                               {isSelected && <Check className="w-3 h-3 stroke-[3]" />}
                             </div>
                             <div>
-                              <div className="text-xs font-sans font-semibold text-stone-900">{feat.label}</div>
-                              <div className="text-[11px] text-stone-500">{feat.desc}</div>
+                              <div className="text-xs font-sans font-semibold text-zinc-50">{feat.label}</div>
+                              <div className="text-[11px] text-zinc-400">{feat.desc}</div>
                             </div>
                           </div>
-                          <span className="font-mono text-xs text-emerald-800 font-bold shrink-0 ml-3">
+                          <span className="font-mono text-xs text-emerald-300 font-bold shrink-0 ml-3">
                             +{feat.price} €
                           </span>
                         </div>
@@ -275,7 +275,7 @@ export default function RoiCalculator({ onOpenContact }: RoiCalculatorProps) {
 
                 {/* 4. Wartung & Betreuung */}
                 <div>
-                  <label className="text-xs font-mono uppercase tracking-wider text-stone-600 block mb-3 font-semibold">
+                  <label className="text-xs font-mono uppercase tracking-wider text-zinc-400 block mb-3 font-semibold">
                     4. Nach dem Launch: Wartung &amp; Pflege
                   </label>
                   <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
@@ -289,15 +289,15 @@ export default function RoiCalculator({ onOpenContact }: RoiCalculatorProps) {
                           onClick={() => setMaintenancePlan(key)}
                           className={`p-3 rounded-xl border text-left transition-all cursor-pointer ${
                             isSelected
-                              ? 'border-emerald-500 bg-emerald-50 text-stone-900 shadow-xs'
-                              : 'border-[#e7e3d8] bg-[#fbf9f5] text-stone-700 hover:border-stone-300'
+                              ? 'border-emerald-500 bg-emerald-400/10 text-zinc-50 shadow-xs'
+                              : 'border-white/[0.08] bg-[#09090b] text-zinc-300 hover:border-white/[0.14]'
                           }`}
                         >
-                          <div className="font-sans font-semibold text-xs text-stone-900">{opt.label}</div>
-                          <div className="font-mono text-xs text-emerald-800 font-bold mt-0.5">
+                          <div className="font-sans font-semibold text-xs text-zinc-50">{opt.label}</div>
+                          <div className="font-mono text-xs text-emerald-300 font-bold mt-0.5">
                             {opt.pricePerMonth === 0 ? '0 € / Monat' : `${opt.pricePerMonth} € / Monat`}
                           </div>
-                          <div className="text-[10px] text-stone-500 mt-1">{opt.desc}</div>
+                          <div className="text-[10px] text-zinc-400 mt-1">{opt.desc}</div>
                         </button>
                       );
                     })}
@@ -307,56 +307,56 @@ export default function RoiCalculator({ onOpenContact }: RoiCalculatorProps) {
               </div>
 
               {/* Summary & Sticky Price Card */}
-              <div className="lg:col-span-5 bg-[#f5f2eb] border border-[#e7e3d8] rounded-2xl p-6 sm:p-8 space-y-6 lg:sticky lg:top-28 shadow-xs">
+              <div className="lg:col-span-5 bg-zinc-900/90 border border-white/[0.08] rounded-2xl p-6 sm:p-8 space-y-6 lg:sticky lg:top-28 shadow-xs">
                 <div>
-                  <span className="text-[11px] font-mono uppercase tracking-wider text-emerald-800 font-bold block mb-1">
+                  <span className="text-[11px] font-mono uppercase tracking-wider text-emerald-300 font-bold block mb-1">
                     Kalkulierter Richtwert
                   </span>
-                  <div className="text-3xl sm:text-5xl font-mono font-bold text-stone-900 tracking-tight">
+                  <div className="text-3xl sm:text-5xl font-mono font-bold text-zinc-50 tracking-tight">
                     {calculatedTotalOneTime.toLocaleString('de-DE')} €
                   </div>
-                  <div className="text-xs font-mono text-stone-600 mt-1">
+                  <div className="text-xs font-mono text-zinc-400 mt-1">
                     Transparenter Festpreis (Netto)
                     {calculatedMonthly > 0 && ` + ${calculatedMonthly} € / Monat`}
                   </div>
                 </div>
 
                 {/* Breakdown List */}
-                <div className="space-y-2 pt-4 border-t border-[#e7e3d8] text-xs font-sans">
-                  <div className="flex justify-between text-stone-700">
+                <div className="space-y-2 pt-4 border-t border-white/[0.08] text-xs font-sans">
+                  <div className="flex justify-between text-zinc-300">
                     <span>Basis: {projectTypes[projectType].name}</span>
-                    <span className="font-mono font-medium text-stone-900">{calculatedBase} €</span>
+                    <span className="font-mono font-medium text-zinc-50">{calculatedBase} €</span>
                   </div>
 
                   {projectType !== 'onepage' && (
-                    <div className="flex justify-between text-stone-700">
+                    <div className="flex justify-between text-zinc-300">
                       <span>Umfang: {pageCountOptions[pageCount].label}</span>
-                      <span className="font-mono font-medium text-stone-900">+{calculatedPagePrice} €</span>
+                      <span className="font-mono font-medium text-zinc-50">+{calculatedPagePrice} €</span>
                     </div>
                   )}
 
                   {selectedFeatures.length > 0 && (
-                    <div className="flex justify-between text-stone-700">
+                    <div className="flex justify-between text-zinc-300">
                       <span>{selectedFeatures.length} Zusatzmodule</span>
-                      <span className="font-mono font-medium text-stone-900">+{calculatedFeaturesPrice} €</span>
+                      <span className="font-mono font-medium text-zinc-50">+{calculatedFeaturesPrice} €</span>
                     </div>
                   )}
 
-                  <div className="flex justify-between text-stone-700 pt-2 border-t border-[#e7e3d8]">
+                  <div className="flex justify-between text-zinc-300 pt-2 border-t border-white/[0.08]">
                     <span>Betreuung:</span>
-                    <span className="font-mono text-emerald-800 font-bold">
+                    <span className="font-mono text-emerald-300 font-bold">
                       {maintenanceOptions[maintenancePlan].pricePerMonth === 0 ? 'Kein Abo (0 €)' : `${maintenanceOptions[maintenancePlan].pricePerMonth} €/Monat`}
                     </span>
                   </div>
                 </div>
 
                 {/* Guaranteed Deliverables */}
-                <div className="p-3.5 rounded-xl bg-white border border-[#e7e3d8] space-y-1.5 text-xs font-sans text-stone-700 shadow-2xs">
-                  <div className="flex items-center gap-2 text-emerald-800 font-bold">
-                    <ShieldCheck className="w-4 h-4 shrink-0 text-emerald-700" />
+                <div className="p-3.5 rounded-xl bg-zinc-900/85 border border-white/[0.08] space-y-1.5 text-xs font-sans text-zinc-300 shadow-2xs">
+                  <div className="flex items-center gap-2 text-emerald-300 font-bold">
+                    <ShieldCheck className="w-4 h-4 shrink-0 text-emerald-400" />
                     <span>Im Festpreis immer enthalten:</span>
                   </div>
-                  <p className="text-[11px] text-stone-600 leading-relaxed">
+                  <p className="text-[11px] text-zinc-400 leading-relaxed">
                     100% DSGVO-konform ohne Cookie-Banner, blitzschneller React-Code, Mobil-Optimierung und persönliche 1:1-Betreuung vom Senior-Entwickler.
                   </p>
                 </div>
@@ -368,13 +368,13 @@ export default function RoiCalculator({ onOpenContact }: RoiCalculatorProps) {
                     const message = `Projekt-Kalkulation:\n• Typ: ${projectTypes[projectType].name}\n• Umfang: ${projectType === 'onepage' ? '1 Seite' : pageCountOptions[pageCount].label}\n• Module: ${featureNames || 'Keine'}\n• Betreuung: ${maintenanceOptions[maintenancePlan].label}\n\nKalkulierter Richtwert: ${calculatedTotalOneTime.toLocaleString('de-DE')} € einmalig + ${calculatedMonthly} €/Monat.`;
                     onOpenContact('full-system', message);
                   }}
-                  className="w-full py-3.5 rounded-xl bg-emerald-700 hover:bg-emerald-600 text-white font-sans font-semibold text-sm transition-all shadow-[0_4px_15px_rgba(4,120,87,0.25)] hover:shadow-[0_6px_20px_rgba(4,120,87,0.35)] cursor-pointer flex items-center justify-center gap-2"
+                  className="w-full py-3.5 rounded-xl bg-emerald-400 hover:bg-emerald-300 text-zinc-950 font-sans font-semibold text-sm transition-all shadow-[0_4px_15px_rgba(4,120,87,0.25)] hover:shadow-[0_6px_20px_rgba(4,120,87,0.35)] cursor-pointer flex items-center justify-center gap-2"
                 >
                   <span>Diese Konfiguration anfragen</span>
                   <ArrowUpRight className="w-4 h-4" />
                 </button>
 
-                <p className="text-[11px] text-stone-500 text-center font-sans">
+                <p className="text-[11px] text-zinc-400 text-center font-sans">
                   Unverbindliche Orientierung. Verbindliches Festpreis-Angebot nach kurzem Erstgespräch.
                 </p>
 
@@ -393,11 +393,11 @@ export default function RoiCalculator({ onOpenContact }: RoiCalculatorProps) {
                 {/* Slider 1: Team Size */}
                 <div className="space-y-2.5">
                   <div className="flex items-center justify-between">
-                    <label className="text-xs font-mono font-semibold uppercase tracking-wider text-stone-700 flex items-center gap-2">
-                      <Users className="w-3.5 h-3.5 text-emerald-700" />
+                    <label className="text-xs font-mono font-semibold uppercase tracking-wider text-zinc-300 flex items-center gap-2">
+                      <Users className="w-3.5 h-3.5 text-emerald-400" />
                       Teammitglieder mit Büro- / Datenaufgaben
                     </label>
-                    <span className="font-mono text-sm sm:text-base font-bold text-emerald-800 bg-emerald-50 px-3 py-1 rounded-lg border border-emerald-200">
+                    <span className="font-mono text-sm sm:text-base font-bold text-emerald-300 bg-emerald-400/10 px-3 py-1 rounded-lg border border-emerald-400/25">
                       {teamSize} {teamSize === 1 ? 'Person' : 'Personen'}
                     </span>
                   </div>
@@ -410,7 +410,7 @@ export default function RoiCalculator({ onOpenContact }: RoiCalculatorProps) {
                     onChange={(e) => setTeamSize(Number(e.target.value))}
                     className="w-full h-2 bg-stone-200 rounded-lg appearance-none cursor-pointer accent-emerald-600"
                   />
-                  <div className="flex justify-between text-[11px] text-stone-500 font-mono">
+                  <div className="flex justify-between text-[11px] text-zinc-400 font-mono">
                     <span>1 Person</span>
                     <span>10 Personen</span>
                     <span>20 Personen</span>
@@ -420,11 +420,11 @@ export default function RoiCalculator({ onOpenContact }: RoiCalculatorProps) {
                 {/* Slider 2: Hours per Week */}
                 <div className="space-y-2.5">
                   <div className="flex items-center justify-between">
-                    <label className="text-xs font-mono font-semibold uppercase tracking-wider text-stone-700 flex items-center gap-2">
-                      <Clock className="w-3.5 h-3.5 text-emerald-700" />
+                    <label className="text-xs font-mono font-semibold uppercase tracking-wider text-zinc-300 flex items-center gap-2">
+                      <Clock className="w-3.5 h-3.5 text-emerald-400" />
                       Manuelle Fleißarbeit pro Person / Woche
                     </label>
-                    <span className="font-mono text-sm sm:text-base font-bold text-emerald-800 bg-emerald-50 px-3 py-1 rounded-lg border border-emerald-200">
+                    <span className="font-mono text-sm sm:text-base font-bold text-emerald-300 bg-emerald-400/10 px-3 py-1 rounded-lg border border-emerald-400/25">
                       {manualHoursPerWeek} Std. / Woche
                     </span>
                   </div>
@@ -437,7 +437,7 @@ export default function RoiCalculator({ onOpenContact }: RoiCalculatorProps) {
                     onChange={(e) => setManualHoursPerWeek(Number(e.target.value))}
                     className="w-full h-2 bg-stone-200 rounded-lg appearance-none cursor-pointer accent-emerald-600"
                   />
-                  <div className="flex justify-between text-[11px] text-stone-500 font-mono">
+                  <div className="flex justify-between text-[11px] text-zinc-400 font-mono">
                     <span>1 Std. (minimal)</span>
                     <span>12 Std.</span>
                     <span>25 Std. (massiver Engpass)</span>
@@ -447,11 +447,11 @@ export default function RoiCalculator({ onOpenContact }: RoiCalculatorProps) {
                 {/* Slider 3: Hourly Rate */}
                 <div className="space-y-2.5">
                   <div className="flex items-center justify-between">
-                    <label className="text-xs font-mono font-semibold uppercase tracking-wider text-stone-700 flex items-center gap-2">
-                      <Euro className="w-3.5 h-3.5 text-emerald-700" />
+                    <label className="text-xs font-mono font-semibold uppercase tracking-wider text-zinc-300 flex items-center gap-2">
+                      <Euro className="w-3.5 h-3.5 text-emerald-400" />
                       Durchschnittlicher interner Stundensatz
                     </label>
-                    <span className="font-mono text-sm sm:text-base font-bold text-emerald-800 bg-emerald-50 px-3 py-1 rounded-lg border border-emerald-200">
+                    <span className="font-mono text-sm sm:text-base font-bold text-emerald-300 bg-emerald-400/10 px-3 py-1 rounded-lg border border-emerald-400/25">
                       {hourlyRate} € / Std.
                     </span>
                   </div>
@@ -465,7 +465,7 @@ export default function RoiCalculator({ onOpenContact }: RoiCalculatorProps) {
                     onChange={(e) => setHourlyRate(Number(e.target.value))}
                     className="w-full h-2 bg-stone-200 rounded-lg appearance-none cursor-pointer accent-emerald-600"
                   />
-                  <div className="flex justify-between text-[11px] text-stone-500 font-mono">
+                  <div className="flex justify-between text-[11px] text-zinc-400 font-mono">
                     <span>25 €</span>
                     <span>70 €</span>
                     <span>120 €</span>
@@ -475,30 +475,30 @@ export default function RoiCalculator({ onOpenContact }: RoiCalculatorProps) {
               </div>
 
               {/* Results Right Column */}
-              <div className="lg:col-span-5 bg-[#f5f2eb] border border-[#e7e3d8] rounded-2xl p-6 sm:p-8 text-center space-y-6">
+              <div className="lg:col-span-5 bg-zinc-900/90 border border-white/[0.08] rounded-2xl p-6 sm:p-8 text-center space-y-6">
                 
                 <div className="space-y-2">
-                  <span className="text-xs font-mono uppercase tracking-wider text-stone-600 flex items-center justify-center gap-1.5 font-semibold">
+                  <span className="text-xs font-mono uppercase tracking-wider text-zinc-400 flex items-center justify-center gap-1.5 font-semibold">
                     <TrendingDown className="w-4 h-4 text-rose-600" />
                     <span>Aktueller Verlust durch manuelle Arbeit</span>
                   </span>
                   
-                  <div className="text-3xl sm:text-5xl font-mono font-bold text-stone-900 tracking-tight">
+                  <div className="text-3xl sm:text-5xl font-mono font-bold text-zinc-50 tracking-tight">
                     ~ {monthlyHoursWasted} Std.
                   </div>
-                  <span className="text-xs font-mono text-stone-500 block">
+                  <span className="text-xs font-mono text-zinc-400 block">
                     pro Monat an repetitive Fleißarbeit verloren
                   </span>
                 </div>
 
-                <div className="p-4 rounded-xl bg-white border border-emerald-200 text-left space-y-1 shadow-xs">
-                  <span className="text-[11px] font-mono uppercase text-emerald-800 font-bold block">
+                <div className="p-4 rounded-xl bg-zinc-900/85 border border-emerald-400/25 text-left space-y-1 shadow-xs">
+                  <span className="text-[11px] font-mono uppercase text-emerald-300 font-bold block">
                     Dein jährliches Einsparpotenzial:
                   </span>
-                  <div className="text-2xl font-mono font-bold text-emerald-700">
+                  <div className="text-2xl font-mono font-bold text-emerald-400">
                     ca. {potentialSavingsYearly.toLocaleString('de-DE')} € / Jahr
                   </div>
-                  <p className="text-xs text-stone-600 font-sans mt-1">
+                  <p className="text-xs text-zinc-400 font-sans mt-1">
                     durch saubere n8n-Workflows &amp; automatisierte Schnittstellen.
                   </p>
                 </div>
@@ -508,7 +508,7 @@ export default function RoiCalculator({ onOpenContact }: RoiCalculatorProps) {
                     'automation',
                     `ROI-Diagnose Automatisierung: Ersparnis ca. ${potentialSavingsYearly.toLocaleString('de-DE')} € / Jahr (~${monthlyHoursWasted} Std./Monat bei ${teamSize} Personen).`
                   )}
-                  className="w-full inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-emerald-700 hover:bg-emerald-600 text-white font-mono text-xs uppercase tracking-wider font-bold shadow-md shadow-emerald-700/20 active:scale-[0.98] transition-all cursor-pointer"
+                  className="w-full inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-emerald-400 hover:bg-emerald-300 text-zinc-950 font-mono text-xs uppercase tracking-wider font-bold shadow-md shadow-emerald-700/20 active:scale-[0.98] transition-all cursor-pointer"
                 >
                   <span>Ersparnis sichern &amp; anfragen</span>
                   <ArrowUpRight className="w-4 h-4" />
@@ -529,11 +529,11 @@ export default function RoiCalculator({ onOpenContact }: RoiCalculatorProps) {
                 {/* Slider 1: Monthly Visitors */}
                 <div className="space-y-2.5">
                   <div className="flex items-center justify-between">
-                    <label className="text-xs font-mono font-semibold uppercase tracking-wider text-stone-700 flex items-center gap-2">
-                      <Users className="w-3.5 h-3.5 text-emerald-700" />
+                    <label className="text-xs font-mono font-semibold uppercase tracking-wider text-zinc-300 flex items-center gap-2">
+                      <Users className="w-3.5 h-3.5 text-emerald-400" />
                       Monatliche Besucher auf der Website
                     </label>
-                    <span className="font-mono text-sm sm:text-base font-bold text-emerald-800 bg-emerald-50 px-3 py-1 rounded-lg border border-emerald-200">
+                    <span className="font-mono text-sm sm:text-base font-bold text-emerald-300 bg-emerald-400/10 px-3 py-1 rounded-lg border border-emerald-400/25">
                       {monthlyVisitors.toLocaleString('de-DE')} Besucher
                     </span>
                   </div>
@@ -547,7 +547,7 @@ export default function RoiCalculator({ onOpenContact }: RoiCalculatorProps) {
                     onChange={(e) => setMonthlyVisitors(Number(e.target.value))}
                     className="w-full h-2 bg-stone-200 rounded-lg appearance-none cursor-pointer accent-emerald-600"
                   />
-                  <div className="flex justify-between text-[11px] text-stone-500 font-mono">
+                  <div className="flex justify-between text-[11px] text-zinc-400 font-mono">
                     <span>200</span>
                     <span>5.000</span>
                     <span>10.000+</span>
@@ -557,14 +557,14 @@ export default function RoiCalculator({ onOpenContact }: RoiCalculatorProps) {
                 {/* Slider 2: Load Time */}
                 <div className="space-y-2.5">
                   <div className="flex items-center justify-between">
-                    <label className="text-xs font-mono font-semibold uppercase tracking-wider text-stone-700 flex items-center gap-2">
-                      <Clock className="w-3.5 h-3.5 text-emerald-700" />
+                    <label className="text-xs font-mono font-semibold uppercase tracking-wider text-zinc-300 flex items-center gap-2">
+                      <Clock className="w-3.5 h-3.5 text-emerald-400" />
                       Aktuelle Ladezeit auf Smartphones
                     </label>
                     <span className={`font-mono text-sm sm:text-base font-bold px-3 py-1 rounded-lg border ${
                       loadTimeSeconds > 3 
-                        ? 'text-rose-700 bg-rose-50 border-rose-200' 
-                        : 'text-emerald-800 bg-emerald-50 border-emerald-200'
+                        ? 'text-rose-300 bg-rose-500/10 border-rose-500/25' 
+                        : 'text-emerald-300 bg-emerald-400/10 border-emerald-400/25'
                     }`}>
                       {loadTimeSeconds}s Ladezeit
                     </span>
@@ -579,21 +579,21 @@ export default function RoiCalculator({ onOpenContact }: RoiCalculatorProps) {
                     onChange={(e) => setLoadTimeSeconds(Number(e.target.value))}
                     className="w-full h-2 bg-stone-200 rounded-lg appearance-none cursor-pointer accent-emerald-600"
                   />
-                  <div className="flex justify-between text-[11px] text-stone-500 font-mono">
-                    <span className="text-emerald-700">&lt; 0.5s (Rheindorf Standard)</span>
-                    <span className="text-stone-500">3.0s</span>
-                    <span className="text-rose-700">8.0s (Typisches WordPress)</span>
+                  <div className="flex justify-between text-[11px] text-zinc-400 font-mono">
+                    <span className="text-emerald-400">&lt; 0.5s (Rheindorf Standard)</span>
+                    <span className="text-zinc-400">3.0s</span>
+                    <span className="text-rose-300">8.0s (Typisches WordPress)</span>
                   </div>
                 </div>
 
                 {/* Slider 3: Customer Value */}
                 <div className="space-y-2.5">
                   <div className="flex items-center justify-between">
-                    <label className="text-xs font-mono font-semibold uppercase tracking-wider text-stone-700 flex items-center gap-2">
-                      <Euro className="w-3.5 h-3.5 text-emerald-700" />
+                    <label className="text-xs font-mono font-semibold uppercase tracking-wider text-zinc-300 flex items-center gap-2">
+                      <Euro className="w-3.5 h-3.5 text-emerald-400" />
                       Durchschnittlicher Auftragswert (Customer Value)
                     </label>
-                    <span className="font-mono text-sm sm:text-base font-bold text-emerald-800 bg-emerald-50 px-3 py-1 rounded-lg border border-emerald-200">
+                    <span className="font-mono text-sm sm:text-base font-bold text-emerald-300 bg-emerald-400/10 px-3 py-1 rounded-lg border border-emerald-400/25">
                       {avgCustomerValue.toLocaleString('de-DE')} €
                     </span>
                   </div>
@@ -607,7 +607,7 @@ export default function RoiCalculator({ onOpenContact }: RoiCalculatorProps) {
                     onChange={(e) => setAvgCustomerValue(Number(e.target.value))}
                     className="w-full h-2 bg-stone-200 rounded-lg appearance-none cursor-pointer accent-emerald-600"
                   />
-                  <div className="flex justify-between text-[11px] text-stone-500 font-mono">
+                  <div className="flex justify-between text-[11px] text-zinc-400 font-mono">
                     <span>100 €</span>
                     <span>2.500 €</span>
                     <span>5.000 €</span>
@@ -617,30 +617,30 @@ export default function RoiCalculator({ onOpenContact }: RoiCalculatorProps) {
               </div>
 
               {/* Results Right Column */}
-              <div className="lg:col-span-5 bg-[#f5f2eb] border border-[#e7e3d8] rounded-2xl p-6 sm:p-8 text-center space-y-6">
+              <div className="lg:col-span-5 bg-zinc-900/90 border border-white/[0.08] rounded-2xl p-6 sm:p-8 text-center space-y-6">
                 
                 <div className="space-y-2">
-                  <span className="text-xs font-mono uppercase tracking-wider text-stone-600 flex items-center justify-center gap-1.5 font-semibold">
+                  <span className="text-xs font-mono uppercase tracking-wider text-zinc-400 flex items-center justify-center gap-1.5 font-semibold">
                     <Zap className="w-4 h-4 text-rose-600" />
                     <span>Verlorene Neukunden-Anfragen</span>
                   </span>
                   
-                  <div className="text-3xl sm:text-5xl font-mono font-bold text-stone-900 tracking-tight">
+                  <div className="text-3xl sm:text-5xl font-mono font-bold text-zinc-50 tracking-tight">
                     ~ {lostLeadsMonthly * 12} Leads
                   </div>
-                  <span className="text-xs font-mono text-stone-500 block">
+                  <span className="text-xs font-mono text-zinc-400 block">
                     pro Jahr verloren durch Ladehemmung (~{bouncePenaltyPercent}% Absprung)
                   </span>
                 </div>
 
-                <div className="p-4 rounded-xl bg-white border border-rose-200 text-left space-y-1 shadow-xs">
-                  <span className="text-[11px] font-mono uppercase text-rose-700 font-bold block">
+                <div className="p-4 rounded-xl bg-zinc-900/85 border border-rose-500/25 text-left space-y-1 shadow-xs">
+                  <span className="text-[11px] font-mono uppercase text-rose-300 font-bold block">
                     Geschätzter entgangener Jahresumsatz:
                   </span>
                   <div className="text-2xl font-mono font-bold text-rose-600">
                     ca. {lostRevenueYearly.toLocaleString('de-DE')} € / Jahr
                   </div>
-                  <p className="text-xs text-stone-600 font-sans mt-1">
+                  <p className="text-xs text-zinc-400 font-sans mt-1">
                     Umsatz, der heute unbemerkt zu Wettbewerbern abwandert.
                   </p>
                 </div>
@@ -650,7 +650,7 @@ export default function RoiCalculator({ onOpenContact }: RoiCalculatorProps) {
                     'webdesign',
                     `ROI-Diagnose Web-Performance: Entgangener Umsatz ca. ${lostRevenueYearly.toLocaleString('de-DE')} € / Jahr durch ${loadTimeSeconds}s Ladezeit (~${lostLeadsMonthly * 12} verlorene Leads/Jahr).`
                   )}
-                  className="w-full inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-emerald-700 hover:bg-emerald-600 text-white font-mono text-xs uppercase tracking-wider font-bold shadow-md shadow-emerald-700/20 active:scale-[0.98] transition-all cursor-pointer"
+                  className="w-full inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-emerald-400 hover:bg-emerald-300 text-zinc-950 font-mono text-xs uppercase tracking-wider font-bold shadow-md shadow-emerald-700/20 active:scale-[0.98] transition-all cursor-pointer"
                 >
                   <span>Website-Speed-Audit anfragen</span>
                   <ArrowUpRight className="w-4 h-4" />
